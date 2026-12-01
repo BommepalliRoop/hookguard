@@ -19,3 +19,5 @@ Build twice from the same checkout and frozen dependencies. Compare the tarballs
 ## Publishing gates
 
 The proposed npm name is `@hookguard/cli`. A missing package in the public registry does not establish rights to its scope. The owner must verify the scope, publishing identity, and release credentials, review the [third-party notices](../THIRD_PARTY_NOTICES.md), and approve publishing. Any authorized workflow needs an explicitly configured publishing identity and minimum required permissions. Attach the artifact checksum and acceptance-test evidence to the release notes. Stable release also requires evidence of user validation.
+
+Use the [alpha candidate notes](alpha-release-notes.md) for the release summary and verified demo results.
