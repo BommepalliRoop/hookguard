@@ -2,18 +2,16 @@
 
 **Local-first, open-source reliability testing for webhook consumers.**
 
-HookGuard is a planned TypeScript CLI for testing webhook receivers against realistic failure scenarios: duplicate delivery, retries, reordered events, invalid signatures, idempotency, timeout handling, and CI regression checks.
+HookGuard is a public, MIT-licensed TypeScript CLI for testing webhook consumers locally. It sends synthetic events to explicit loopback targets and checks HTTP responses, delivery attempts, and the consumer's observable state.
 
-> **Status (2026-11-23):** The CLI validates scenarios and delivers synthetic events to explicit loopback targets. The Express demo shows how a state assertion detects duplicate side effects.
+In the Express demo, three deliveries of the same payment event each receive HTTP 200. The state assertion fails when the buggy consumer records three credits and passes when the idempotent consumer records one.
 
-## What we'll build
+## What you can test
 
-- CLI that replays synthetic webhook deliveries against explicit localhost/allowlisted endpoints
-- Deterministic test scenarios (duplicate, delayed, reordered and retried events)
-- Assertion engine for response handling, retry behavior and idempotency
-- Signature fixtures and verification tests with configurable algorithms
-- Human-readable reports plus machine-readable JSON/JUnit
-- GitHub Actions examples for CI; no paid services or AI API calls required
+- Duplicate, retried, and out-of-order deliveries with repeatable scheduling
+- Consumer handling of valid, invalid, and stale HMAC signatures
+- HTTP status, delivery count, and business-state assertions
+- Text, JSON, JUnit, and static HTML reports for local inspection and CI
 
 ## Roadmap
 
