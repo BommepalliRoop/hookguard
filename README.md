@@ -22,7 +22,7 @@ In the Express demo, three deliveries of the same payment event each receive HTT
 5. Documentation, security hardening and tagged releases
 6. Optional web UI only after a useful CLI is stable
 
-See [current implementation status](docs/STATUS.md). Read [the project BRD](docs/plan/02_PROJECT_BRD.md), [architecture](docs/plan/03_ARCHITECTURE_HLD_LLD.md), [engineering backlog](docs/plan/04_PROJECT_DELIVERY_BACKLOG.md), and [Codex model routing](docs/plan/12_MODEL_ROUTING_AND_TASK_MATRIX.md).
+See [current implementation status](docs/IMPLEMENTATION_PROGRESS.md). Read [the project BRD](docs/plan/02_PROJECT_BRD.md), [architecture](docs/plan/03_ARCHITECTURE_HLD_LLD.md), [engineering backlog](docs/plan/04_PROJECT_DELIVERY_BACKLOG.md), and [Codex model routing](docs/plan/12_MODEL_ROUTING_AND_TASK_MATRIX.md).
 
 ## Getting started
 

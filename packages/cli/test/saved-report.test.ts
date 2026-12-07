@@ -135,6 +135,34 @@ describe('hookguard report', () => {
           ),
       },
       { name: 'a missing file' },
+      {
+        name: 'inconsistent run outcome',
+        content: (json: string) =>
+          JSON.stringify({ ...JSON.parse(json), passed: false }),
+      },
+      {
+        name: 'too many attempts',
+        content: (json: string) =>
+          JSON.stringify({
+            ...JSON.parse(json),
+            attempts: Array.from({ length: 1001 }, () => ({
+              sequence: 1,
+              durationMs: 0,
+            })),
+          }),
+      },
+      {
+        name: 'too many assertions',
+        content: (json: string) =>
+          JSON.stringify({
+            ...JSON.parse(json),
+            assertions: Array.from({ length: 33 }, () => ({
+              kind: 'http_status',
+              passed: true,
+              detail: 'OK',
+            })),
+          }),
+      },
     ])('rejects $name with a generic diagnostic', async ({ content }) => {
       if (content) await writeFile(input, content(passingJson));
 
