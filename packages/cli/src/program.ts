@@ -17,6 +17,7 @@ import {
   type OutputConfiguration,
 } from 'commander';
 import { InitError, initExpressTemplate } from './init.js';
+import { loadSavedReport, ReportInputError } from './saved-report.js';
 import {
   formatJsonReport,
   formatJunitReport,
@@ -102,6 +103,36 @@ export async function runCli(
     });
 
   program
+    .command('report')
+    .description('Convert a saved JSON run result to JUnit or HTML offline')
+    .requiredOption('--input <file>', 'HookGuard v1 JSON report')
+    .addOption(
+      new Option('--format <format>', 'Output format')
+        .choices(['junit', 'html'])
+        .default('junit'),
+    )
+    .action(
+      async ({
+        input,
+        format,
+      }: {
+        input: string;
+        format: 'junit' | 'html';
+      }) => {
+        const result = await loadSavedReport(input);
+        const options = {
+          secrets: [process.env.HOOKGUARD_SIGNING_SECRET ?? ''],
+        };
+        writeOut(
+          format === 'html'
+            ? renderHtmlReport(result, options)
+            : formatJunitReport(result, options),
+        );
+        outcome = result.passed ? 0 : 1;
+      },
+    );
+
+  program
     .command('run')
     .description(
       'Deliver a scenario to an explicitly allowed loopback endpoint',
@@ -170,6 +201,7 @@ export async function runCli(
     }
     if (
       error instanceof ConfigError ||
+      error instanceof ReportInputError ||
       error instanceof FixtureError ||
       error instanceof InitError ||
       error instanceof DeliveryPlanError

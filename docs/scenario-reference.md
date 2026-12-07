@@ -1,6 +1,6 @@
 # Scenario reference
 
-Use `run --format html` to write a static, redacted report to standard output. Redirect it to an HTML file to view it locally. The [provider fixture guide](provider-fixtures.md) explains how to adapt a synthetic scenario to a provider's event envelope.
+The [provider fixture guide](provider-fixtures.md) explains how to adapt a synthetic scenario to a provider's event envelope.
 
 Run `hookguard validate --config examples/scenarios/duplicate.yaml` after building the workspace. Validation reads YAML and fixture files locally. The [duplicate example](../examples/scenarios/duplicate.yaml) uses a [synthetic payment](../examples/scenarios/fixtures/payment-captured.json) and expects one credit after three deliveries.
 
@@ -36,6 +36,15 @@ Use `signed_payload` for a fresh HMAC, `bad_signature` for a mismatched digest, 
 
 ## Reports
 
-The default `run` output is a text summary. Use `--format json` to write a version 1 run result to standard output or `--format junit` to emit one JUnit test case per assertion. Redirect standard output to a file when attaching reports to CI. Reports are emitted for passing and failing assertions. Configuration and target errors use standard error and the corresponding exit codes.
+The default `run` output is a text summary. Use `--format json` to save a version 1 run result, `--format junit` to emit one JUnit test case per assertion, or `--format html` to write a static HTML report. Redirect standard output to a file for local viewing or CI. Reports are emitted for passing and failing assertions. Configuration and target errors use standard error and the corresponding exit codes.
+
+Use `hookguard report` to convert a saved version 1 JSON result from `run --format json` offline. The command reads a local file of at most 4 MiB and writes the converted report to standard output. Choose `--format junit` (the default) or `--format html` for a static report you can open locally.
+
+```sh
+hookguard report --input run.json > report.xml
+hookguard report --input run.json --format html > report.html
+```
+
+`report` exits with 0 when all assertions passed, 1 when an assertion failed, and 2 on an input or usage error. Both assertion outcomes produce a report. Input errors are written to standard error.
 
 A `security.redactPaths` entry uses the same simple JSONPath syntax as a state assertion, relative to the root of the state response. An overlapping path hides expected and observed numbers in assertion details while the assertion still compares the original values. Use `$` to hide all state values. Reports omit raw fixture and response bodies, URLs, and headers. Use a non-sensitive scenario name because reports include it as a label.

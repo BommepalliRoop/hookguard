@@ -10,6 +10,7 @@ Released changes follow the principles of [Keep a Changelog](https://keepachange
 - Loopback webhook delivery for duplicate, retry, and out-of-order scenarios, with business-state assertions.
 - Express example consumers that demonstrate a duplicate-credit bug and its idempotent fix.
 - JSON and JUnit run reports with scoped state-value redaction.
+- Offline conversion of saved JSON run results to JUnit or static HTML with `hookguard report`.
 - HMAC signature fixtures for valid, invalid, and stale signatures.
 - Reproducible local CLI alpha packaging with the MIT license and runtime dependency notices.
 
